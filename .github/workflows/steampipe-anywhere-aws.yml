@@ -81,7 +81,7 @@ jobs:
         with:
           persist-credentials: false
           repository: "pluralsh/steampipe-postgres-fdw"
-          ref: b236cacf4131141c1a70b8a8589ffb0a6fa8fff5 # develop b236cac
+          ref: 76b6bbcbc593f4b0e9764d03dd68a5b7b2f87e14 # develop 76b6bbc
 
       - name: If workflow_dispatch, get version from input
         run: |
@@ -169,7 +169,7 @@ jobs:
         with:
           persist-credentials: false
           repository: "pluralsh/steampipe-postgres-fdw"
-          ref: b236cacf4131141c1a70b8a8589ffb0a6fa8fff5 # develop b236cac
+          ref: 76b6bbcbc593f4b0e9764d03dd68a5b7b2f87e14 # develop 76b6bbc
 
       - name: If workflow_dispatch, get version from input
         run: |

@@ -110,6 +110,15 @@ jobs:
           make standalone plugin=${PLUGIN_NAME} plugin_version=${PLUGIN_VERSION} plugin_github_url=${PLUGIN_GITHUB_URL} PG_CONFIG="$PG_CONFIG" CFLAGS="$CFLAGS" PG_CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" PG_LDFLAGS="$LDFLAGS"
           ls -la build-Linux
 
+      # Each FDW embeds a Go runtime. Without -Bsymbolic a second FDW loaded into the same
+      # PostgreSQL backend binds to the first one's runtime symbols and corrupts thread-local
+      # state, which breaks OpenSSL's random number generator on some distributions.
+      - name: Check FDW binds its own symbols
+        working-directory: fdw
+        run: |-
+          readelf -d "build-Linux/steampipe_postgres_${PLUGIN_NAME}.so" | grep -q SYMBOLIC \
+            || { echo "::error::FDW is not linked with -Wl,-Bsymbolic"; exit 1; }
+
       - name: Load FDW into PostgreSQL 15
         working-directory: fdw
         run: |-
