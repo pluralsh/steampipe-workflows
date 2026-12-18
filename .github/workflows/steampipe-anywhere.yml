@@ -47,7 +47,7 @@ jobs:
       - name: Setup GoLang
         uses: actions/setup-go@v7.0.0
         with:
-          go-version: 1.27.4
+          go-version: 1.27.5
 
       - name: Fetch plugin module
         run: |
@@ -81,7 +81,7 @@ jobs:
         with:
           persist-credentials: false
           repository: "pluralsh/steampipe-postgres-fdw"
-          ref: 76b6bbcbc593f4b0e9764d03dd68a5b7b2f87e14 # develop 76b6bbc
+          ref: e3f67a2f8d5df0dfcab6aeaf0b7d06b14530bcd8 # develop e3f67a2
 
       - name: If workflow_dispatch, get version from input
         run: |
@@ -95,7 +95,7 @@ jobs:
       - name: Setup GoLang
         uses: actions/setup-go@v7.0.0
         with:
-          go-version: 1.27.4
+          go-version: 1.27.5
 
       - name: Setup apt-get
         run: |-
@@ -171,7 +171,7 @@ jobs:
         with:
           persist-credentials: false
           repository: "pluralsh/steampipe-postgres-fdw"
-          ref: 76b6bbcbc593f4b0e9764d03dd68a5b7b2f87e14 # develop 76b6bbc
+          ref: e3f67a2f8d5df0dfcab6aeaf0b7d06b14530bcd8 # develop e3f67a2
 
       - name: If workflow_dispatch, get version from input
         run: |
@@ -185,7 +185,7 @@ jobs:
       - name: Setup GoLang
         uses: actions/setup-go@v7.0.0
         with:
-          go-version: 1.27.4
+          go-version: 1.27.5
 
       - name: Setup apt-get
         run: |-
@@ -276,7 +276,7 @@ jobs:
       - name: Setup GoLang
         uses: actions/setup-go@v7.0.0
         with:
-          go-version: 1.27.4
+          go-version: 1.27.5
 
       - name: Build steampipe-sqlite-extension
         run: |
@@ -333,7 +333,7 @@ jobs:
       - name: Setup GoLang
         uses: actions/setup-go@v7.0.0
         with:
-          go-version: 1.27.4
+          go-version: 1.27.5
 
       - name: Build steampipe-export
         run: |
